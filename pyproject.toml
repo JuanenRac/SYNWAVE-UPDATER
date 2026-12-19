@@ -52,3 +52,8 @@ files = ["src"]
 # Qt declares a property's type as a string ("QVariantList", "QStringList") and its stubs expect a class; the bridge's own properties read as plain values inside it.
 module = ["synwave_updater.qt_gui"]
 disable_error_code = ["arg-type", "operator"]
+
+[[tool.mypy.overrides]]
+# The desktop shell is an optional extra: CI installs only the development tools, so Qt is absent there.
+module = ["PySide6", "PySide6.*"]
+ignore_missing_imports = true
