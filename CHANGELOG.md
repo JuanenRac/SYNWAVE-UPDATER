@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The workflows use the newer pinned versions of the actions they call.
+- The test of a hanging step no longer fails when the ended process disappears while it is being read.
+
 ## [0.0.1]
 
 ### Added
