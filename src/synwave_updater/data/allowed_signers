@@ -1,0 +1,2 @@
+# Public keys that sign the releases of the SYNWAVE ecosystem (OpenSSH allowed-signers format).
+# NOT CONFIGURED YET: there is no SYNWAVE release key, so this file holds none and signature.py pins none. The release channel installs nothing until both are set.

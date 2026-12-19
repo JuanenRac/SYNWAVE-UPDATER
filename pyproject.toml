@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synwave-updater"
+version = "0.0.1"
+description = "Detects, installs, and manually updates the SYNWAVE ecosystem's projects on the machine it runs on (the central server, or a dev machine with the same checkout layout). A skeleton: no repository of the family has a release yet and no release key is configured, so the release channel installs nothing."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [
+    { name = "JuanenRac (Electro Hobby 3D)", email = "electrohobby3d@gmail.com" },
+]
+keywords = ["synwave", "updater", "installer", "fleet-management"]
+# The CLI and its safety-critical update core remain stdlib-only. The visual
+# desktop shell is optional because a headless deployment must not need a
+# Qt runtime.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=9.0", "ruff==0.17.1", "mypy==2.4.0"]
+gui = ["PySide6>=6.8,<7"]
+
+[project.urls]
+Homepage = "https://github.com/JuanenRac/SYNWAVE-UPDATER"
+
+[project.scripts]
+synwave-updater = "synwave_updater.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+synwave_updater = ["qml/*.qml", "assets/*", "data/allowed_signers", "data/toolchain_rules.json", "data/update-profiles.json"]
+
+[tool.ruff]
+line-length = 200
+target-version = "py310"
+
+[tool.ruff.lint]
+# Real mistakes only (unused names, undefined names, syntax errors, bugbear); no style rules.
+select = ["F", "E9", "B"]
+ignore = ["B008", "B904"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["src"]
+
+[[tool.mypy.overrides]]
+# Qt declares a property's type as a string ("QVariantList", "QStringList") and its stubs expect a class; the bridge's own properties read as plain values inside it.
+module = ["synwave_updater.qt_gui"]
+disable_error_code = ["arg-type", "operator"]

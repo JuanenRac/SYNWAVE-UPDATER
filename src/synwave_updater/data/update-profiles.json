@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "proposal": true,
+  "profiles": [
+    {
+      "id": "server",
+      "title": {
+        "en": "Server computer",
+        "es": "Ordenador servidor",
+        "de": "Server-Rechner",
+        "fr": "Ordinateur serveur",
+        "it": "Computer server",
+        "ja": "サーバー機",
+        "zh": "服务器",
+        "pt": "Computador servidor"
+      },
+      "description": {
+        "en": "The services that run on the computer of the station.",
+        "es": "Los servicios que corren en el ordenador de la emisora.",
+        "de": "Die Dienste auf dem Rechner der Station.",
+        "fr": "Les services qui tournent sur l'ordinateur de la station.",
+        "it": "I servizi che girano sul computer della stazione.",
+        "ja": "放送局のコンピューターで動くサービス。",
+        "zh": "运行在电台计算机上的服务。",
+        "pt": "Os serviços que correm no computador da estação."
+      },
+      "components": [
+        "SYNWAVE-SERVER",
+        "SYNWAVE-STUDIO",
+        "SYNWAVE-MEDIA",
+        "SYNWAVE-ENCODER",
+        "SYNWAVE-MUX",
+        "SYNWAVE-BROADCAST",
+        "SYNWAVE-CONTROL",
+        "SYNWAVE-RF",
+        "SYNWAVE-RF-ANALYZER"
+      ]
+    },
+    {
+      "id": "minimal",
+      "title": {
+        "en": "Minimal",
+        "es": "Mínimo",
+        "de": "Minimal",
+        "fr": "Minimal",
+        "it": "Minimo",
+        "ja": "最小",
+        "zh": "最小",
+        "pt": "Mínimo"
+      },
+      "description": {
+        "en": "The core only: the server, the shared contracts and Studio.",
+        "es": "Solo el núcleo: el servidor, los contratos compartidos y Studio.",
+        "de": "Nur der Kern: Server, gemeinsame Verträge und Studio.",
+        "fr": "Le noyau seulement : le serveur, les contrats partagés et Studio.",
+        "it": "Solo il nucleo: il server, i contratti condivisi e Studio.",
+        "ja": "中核のみ：サーバー、共有契約、Studio。",
+        "zh": "仅核心：服务器、共享契约和 Studio。",
+        "pt": "Só o núcleo: o servidor, os contratos partilhados e o Studio."
+      },
+      "components": [
+        "SYNWAVE-SERVER",
+        "SYNWAVE-CORE",
+        "SYNWAVE-STUDIO"
+      ]
+    },
+    {
+      "id": "operator-pc",
+      "title": {
+        "en": "Operator PC",
+        "es": "PC de operario",
+        "de": "Bediener-PC",
+        "fr": "PC d'opérateur",
+        "it": "PC dell'operatore",
+        "ja": "オペレーター PC",
+        "zh": "操作员电脑",
+        "pt": "PC do operador"
+      },
+      "description": {
+        "en": "What a person who runs the station from a desk needs: Studio and the updater.",
+        "es": "Lo que necesita quien maneja la emisora desde una mesa: Studio y el actualizador.",
+        "de": "Was braucht, wer die Station vom Schreibtisch aus bedient: Studio und der Updater.",
+        "fr": "Ce qu'il faut à qui conduit la station depuis un bureau : Studio et l'outil de mise à jour.",
+        "it": "Ciò che serve a chi gestisce la stazione da una scrivania: Studio e l'aggiornatore.",
+        "ja": "机から放送局を操作する人に必要なもの：Studio とアップデーター。",
+        "zh": "在办公桌前操作电台的人所需要的：Studio 和更新器。",
+        "pt": "O que precisa quem opera a estação a partir de uma secretária: o Studio e o atualizador."
+      },
+      "components": [
+        "SYNWAVE-STUDIO",
+        "SYNWAVE-UPDATER"
+      ]
+    },
+    {
+      "id": "development-pc",
+      "title": {
+        "en": "Development PC",
+        "es": "PC de desarrollo",
+        "de": "Entwicklungs-PC",
+        "fr": "PC de développement",
+        "it": "PC di sviluppo",
+        "ja": "開発用 PC",
+        "zh": "开发电脑",
+        "pt": "PC de desenvolvimento"
+      },
+      "description": {
+        "en": "Every installable component, for people who work on the system.",
+        "es": "Todos los componentes instalables, para quien trabaja en el sistema.",
+        "de": "Alle installierbaren Komponenten, für alle, die am System arbeiten.",
+        "fr": "Tous les composants installables, pour qui travaille sur le système.",
+        "it": "Tutti i componenti installabili, per chi lavora sul sistema.",
+        "ja": "インストール可能なすべてのコンポーネント。システムを開発する人向け。",
+        "zh": "所有可安装组件，供开发系统的人使用。",
+        "pt": "Todos os componentes instaláveis, para quem trabalha no sistema."
+      },
+      "all_installable": true,
+      "components": [
+        "SYNWAVE-TEST"
+      ]
+    }
+  ]
+}

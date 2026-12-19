@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "ecosystem": "SYNWAVE",
+  "name": "SYNWAVE-UPDATER",
+  "version": "0.0.1",
+  "role": "Detects, installs and updates the SYNWAVE repositories on the machine it runs on",
+  "stack": "Python 3.10+ (standard library only; PySide6 optional for the desktop shell)",
+  "technologies": [
+    "Python",
+    "PySide6",
+    "Git",
+    "GitHub"
+  ],
+  "deployment_target": "Developer workstation",
+  "maturity": "scaffolding",
+  "evidence": "none",
+  "hardware_bound": false,
+  "family": "Support",
+  "parent": "SYNWAVE-CORE",
+  "native_version": "0.0.1",
+  "build": "python -m pytest tests -q",
+  "notes": "Repository skeleton. No repository of the family has a release yet and no release key is configured, so the release channel installs nothing. Tried only with automated tests; nothing has run on real hardware."
+}
