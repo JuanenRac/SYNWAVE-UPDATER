@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from PySide6.QtCore import QTimer, QUrl  # noqa: E402
 from PySide6.QtGui import QGuiApplication  # noqa: E402
 from PySide6.QtQml import QQmlApplicationEngine  # noqa: E402
+from PySide6.QtQuick import QQuickWindow  # noqa: E402
 from synwave_updater import qt_gui  # noqa: E402
 from termshot import draw, run  # noqa: E402
 
@@ -31,6 +32,8 @@ def window_shot(workspace: Path) -> None:
     engine.rootContext().setContextProperty("backend", bridge)
     engine.load(QUrl.fromLocalFile(str(Path(qt_gui.__file__).with_name("qml") / "Main.qml")))
     window = engine.rootObjects()[0]
+    if not isinstance(window, QQuickWindow):
+        raise SystemExit(f"the window is a {type(window).__name__}")
     window.showNormal()
     window.resize(1500, 900)
     started = time.monotonic()
@@ -40,13 +43,13 @@ def window_shot(workspace: Path) -> None:
             QTimer.singleShot(500, grab)
             return
         OUT.mkdir(parents=True, exist_ok=True)
-        picture = window.grabWindow()
-        if not picture.save(str(OUT / "window.png")):
-            raise SystemExit("the window could not be saved")
-        app.quit()
+        # An error in a timer would leave the loop running for ever, so the loop is ended with the result.
+        app.exit(0 if window.grabWindow().save(str(OUT / "window.png")) else 1)
 
     QTimer.singleShot(500, grab)
-    app.exec()
+    QTimer.singleShot(180_000, lambda: app.exit(1))
+    if app.exec() != 0:
+        raise SystemExit("the window could not be captured")
     from PIL import Image
 
     Image.open(OUT / "window.png").convert("RGB").quantize(128).save(OUT / "window.png", optimize=True)
