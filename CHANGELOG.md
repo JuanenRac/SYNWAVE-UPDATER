@@ -11,6 +11,7 @@
 
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - The workflows use the newer pinned versions of the actions they call.
+- New deterministic tests of the signature policy that need no key or ssh-keygen: the range check of an update (too long, unlistable, git unable to run, the first refused commit is named, the signed-tags mode answers first), the reasons given when git cannot run or says nothing, and damaged allowed-signers files.
 - The test of a hanging step no longer fails when the ended process disappears while it is being read.
 
 ## [0.0.1]
