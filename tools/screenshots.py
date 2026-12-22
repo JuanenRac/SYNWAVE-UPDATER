@@ -11,14 +11,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from PySide6.QtCore import QTimer, QUrl  # noqa: E402
 from PySide6.QtGui import QGuiApplication  # noqa: E402
 from PySide6.QtQml import QQmlApplicationEngine  # noqa: E402
 from PySide6.QtQuick import QQuickWindow  # noqa: E402
 from synwave_updater import qt_gui  # noqa: E402
-from termshot import draw, run  # noqa: E402
 
 OUT = ROOT / "docs" / "screenshots"
 
@@ -58,9 +56,6 @@ def window_shot(workspace: Path) -> None:
 
 def main() -> None:
     family = Path(os.environ.get("SYNWAVE_FAMILY_DIR", ROOT.parent)).resolve()
-    env = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
-    output = run("python -m synwave_updater.main status --offline --workspace .", env=env, cwd=family)
-    draw(OUT / "status.png", [("synwave-updater --cli status --offline --workspace .", output.replace(str(family), "."))], 40, 176)
     window_shot(family)
 
 
