@@ -15,6 +15,10 @@
 - New deterministic tests of exact limits and values that are not what they should be: the hashes and fingerprints of the phone app (63, 64 and 65 digits, spaces, colons, texts that are not text), the listing of `adb`, the hosts that may be fetched, the size limit of a download, the shared gate (modes, versions with a sign, a space, a final line break or underscores, the step below what is asked), the version readers (the build number from exactly 0.8.0, patterns with too few groups), the version of a tool and the deploy categories.
 - The test of a hanging step no longer fails when the ended process disappears while it is being read.
 
+### Fixed
+
+- A version text with a sign, spaces, a final line break, underscores or digits of another script (`-1.2.3`, `1_0.2.3`) was read as a version; only plain numbers separated by dots are now.
+
 ## [0.0.1]
 
 ### Added
