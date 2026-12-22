@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **The `min_common` reader only accepts ASCII digits:** the shared `common_gate.py` matched versions with `\d`, which also takes Arabic-Indic and fullwidth digits, so a `min_common` written with them was read as a version. It now uses `[0-9]` and ends with `\Z`; the same change is in every copy of the file and the digest in the tests is updated. Test in `tests/test_common_gate.py`.
+
 ### Security
 
 - **The phone app is installed only when its signer is trusted:** `android --apply` now needs the certificate of the project (the file of trusted signers, or `--cert-sha256`); no certificate is included yet, so it has to be given, and `--allow-unpinned` is the explicit way to install without that check.
