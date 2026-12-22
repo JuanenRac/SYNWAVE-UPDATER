@@ -19,5 +19,5 @@
   "parent": "SYNWAVE-CORE",
   "native_version": "0.0.1",
   "build": "python -m pytest tests -q",
-  "notes": "Repository skeleton. No repository of the family has a release yet and no release key is configured, so the release channel installs nothing. Tried only with automated tests; nothing has run on real hardware."
+  "notes": "Repository skeleton. The public release key is pinned, but no repository of the family has a release yet. Tried only with automated tests; nothing has run on real hardware."
 }

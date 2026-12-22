@@ -53,8 +53,8 @@ from .updater_core import PROFILE as _PROFILE
 #: The allowed-signers file of the ecosystem, shipped inside the package, and the fingerprints of the keys it may hold. The file is only trusted while the keys in it are exactly
 #: these: a changed or added key makes every check against it fail closed until the pin below is changed on purpose (and the change reviewed).
 ECOSYSTEM_SIGNERS_FILE = Path(__file__).with_name("data") / "allowed_signers"
-#: Empty on purpose: the family has no release key yet, so nothing is trusted and the release channel installs nothing.
-PINNED_SIGNER_FINGERPRINTS: frozenset[str] = frozenset()
+#: The public key of the releases of SYNWAVE. The private half is never in a repository.
+PINNED_SIGNER_FINGERPRINTS: frozenset[str] = frozenset({"SHA256:f26BR5TFCjbu9zqVhaVXV1+F9hPHj9fSWiNygbPlrT8"})
 NO_RELEASE_KEY = "no release signing key is configured for SYNWAVE yet: nothing can be installed from the release channel"
 _KEY_TYPES = ("ssh-", "ecdsa-", "sk-")
 CHANNEL_RELEASE = "release"

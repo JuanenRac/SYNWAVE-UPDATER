@@ -1,2 +1,3 @@
 # Public keys that sign the releases of the SYNWAVE ecosystem (OpenSSH allowed-signers format).
-# NOT CONFIGURED YET: there is no SYNWAVE release key, so this file holds none and signature.py pins none. The release channel installs nothing until both are set.
+# signature.py pins the fingerprint of every key in this file: change both together.
+synwave-ecosystem@electrohobby3d.invalid namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDcPkPTC4PxjCOfKQTKwxYFG8hLbOGSSu6cqoEE1mAkh

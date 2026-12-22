@@ -1,6 +1,6 @@
 # Only signed tags
 
-> **Not configured yet.** There is no SYNWAVE release key and no repository of the family has a release: the updater pins no key, trusts none and installs nothing from the release channel. What follows describes how the mechanism works once a key exists.
+> The public key of the SYNWAVE releases is shipped and pinned (`SHA256:f26BR5TFCjbu9zqVhaVXV1+F9hPHj9fSWiNygbPlrT8`). No repository of the family has a release yet, so the release channel has nothing to install. What follows describes how the mechanism works once there are releases.
 
 By default the updater installs what the GitHub remote serves and warns about an unsigned revision (see the signature policy in the settings). The **only signed tags** mode is stricter and is **off by default**: with it on, a project is installed or updated only when its candidate revision is pointed at by an **annotated git tag** whose signature `git verify-tag` accepts against an **allowed-signers file pinned by its SHA-256**.
 

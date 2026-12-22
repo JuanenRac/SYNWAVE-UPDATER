@@ -133,6 +133,7 @@ def test_the_command_line_makes_signs_and_verifies(tmp_path: Path, monkeypatch: 
     assert tool.main(["verify", str(out), "--signers", str(signers)]) == 0
     captured = capsys.readouterr()
     assert "REGISTRY=SIGNED" in captured.out and "REGISTRY=PASS releases=1" in captured.out and "no key" in captured.err
+    monkeypatch.setattr(tool, "PINNED_SIGNER_FINGERPRINTS", frozenset())
     assert tool.main(["keys"]) == 0
     captured = capsys.readouterr()
     assert captured.out == "" and "no release key is configured yet" in captured.err

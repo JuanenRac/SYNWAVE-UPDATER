@@ -2,12 +2,17 @@
 
 ## [Unreleased]
 
+### Added
+
+- Manual package build (`package-build.yml`, started by hand): the Python wheel and source archive, with `SHA256SUMS` and a build-provenance attestation. The files are not signed and no release is published by it.
+
 ### Fixed
 
 - **The `min_common` reader only accepts ASCII digits:** the shared `common_gate.py` matched versions with `\d`, which also takes Arabic-Indic and fullwidth digits, so a `min_common` written with them was read as a version. It now uses `[0-9]` and ends with `\Z`; the same change is in every copy of the file and the digest in the tests is updated. Test in `tests/test_common_gate.py`.
 
 ### Security
 
+- The public key of the SYNWAVE releases is shipped and its fingerprint pinned: the release channel now trusts release tags signed with it, and nothing else.
 - **The phone app is installed only when its signer is trusted:** `android --apply` now needs the certificate of the project (the file of trusted signers, or `--cert-sha256`); no certificate is included yet, so it has to be given, and `--allow-unpinned` is the explicit way to install without that check.
 - Downloads of the APK and of its release accept only https addresses of GitHub, redirects included, and the file is saved under a fixed name.
 

@@ -1,6 +1,6 @@
 # SYNWAVE-UPDATER: CLI Reference
 
-> **Not configured yet.** There is no SYNWAVE release key and no repository of the family has a release: the updater pins no key, trusts none and installs nothing from the release channel. What follows describes how the mechanism works once a key exists.
+> The public key of the SYNWAVE releases is shipped and pinned (`SHA256:f26BR5TFCjbu9zqVhaVXV1+F9hPHj9fSWiNygbPlrT8`). No repository of the family has a release yet, so the release channel has nothing to install. What follows describes how the mechanism works once there are releases.
 
 `synwave-updater` with no arguments opens a windowed Qt Quick GUI. Passing `--cli` switches
 to the headless argparse CLI documented here, before the optional desktop
@@ -196,10 +196,10 @@ an update is checked before anything is built, and a refused candidate leaves th
 
 ### The signers of the ecosystem
 
-`src/synwave_updater/data/allowed_signers` is where the public key(s) of the ecosystem will be shipped, with their SHA256 fingerprints pinned in `signature.py`. **Today it holds none.** When no
+`src/synwave_updater/data/allowed_signers` ships the public key of the ecosystem, with its SHA256 fingerprint (`SHA256:f26BR5TFCjbu9zqVhaVXV1+F9hPHj9fSWiNygbPlrT8`) pinned in `signature.py`. When no
 `allowed_signers_file` is chosen, a signature is checked against that file, and only while the keys in it are exactly the pinned ones: a changed, added or missing key makes the check
 fail (it never falls back to "trust anything"). A file chosen with `allowed_signers_file` replaces it on purpose. A test fails when the shipped file and the pin drift apart. The
-default channel (release) installs nothing while there is no key. On the development channel the default policy is `warn`, so an unsigned commit is installed with a warning.
+default channel (release) installs only release tags signed with that key. On the development channel the default policy is `warn`, so an unsigned commit is installed with a warning.
 
 ### Only SSH signatures on commits (off by default)
 
