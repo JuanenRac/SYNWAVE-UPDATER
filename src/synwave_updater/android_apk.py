@@ -105,7 +105,11 @@ def release_assets(project: str = DEFAULT_PROJECT, owner: str = OWNER, opener: C
     data = json.loads(fetch(f"https://api.github.com/repos/{owner}/{project}/releases/latest").decode("utf-8"))
     if not isinstance(data, dict):
         raise ValueError("the answer about the newest release is not the expected object")
-    return str(data.get("tag_name", "")), {str(item["name"]): str(item["browser_download_url"]) for item in data.get("assets", []) if "name" in item and "browser_download_url" in item}
+    assets = data.get("assets", [])
+    if not isinstance(assets, list):
+        raise ValueError("the answer about the newest release does not list its files as expected")
+    found = {str(item["name"]): str(item["browser_download_url"]) for item in assets if isinstance(item, dict) and "name" in item and "browser_download_url" in item}
+    return str(data.get("tag_name", "")), found
 
 
 def _check_address(address: str) -> None:

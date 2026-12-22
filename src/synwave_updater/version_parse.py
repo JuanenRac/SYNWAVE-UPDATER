@@ -19,6 +19,10 @@ import re
 from dataclasses import dataclass, field
 
 
+#: ASCII digits only: int() would also take a sign, spaces, a final line break, underscores and digits of other scripts.
+_STRICT = re.compile(r"[0-9]+(?:\.[0-9]+){2,3}")
+
+
 @dataclass(frozen=True)
 class Version:
     """MAJOR.MINOR.PATCH, with an optional fourth BUILD component.
@@ -35,6 +39,8 @@ class Version:
 
     @classmethod
     def from_string(cls, text: str) -> "Version":
+        if not isinstance(text, str) or not _STRICT.fullmatch(text):
+            raise ValueError(f"not a MAJOR.MINOR.PATCH[.BUILD] version: {text!r}")
         parts = [int(part) for part in text.split(".")]
         if len(parts) == 3:
             return cls(parts[0], parts[1], parts[2])
