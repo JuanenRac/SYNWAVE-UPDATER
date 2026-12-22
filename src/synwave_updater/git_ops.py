@@ -6,6 +6,7 @@
 """Running a child process without ever raising, and reading the manifest or the branch of a checkout through git."""
 from __future__ import annotations
 
+import math
 import os
 import signal
 import subprocess
@@ -31,7 +32,7 @@ def step_timeout(cmd: list[str]) -> float | None:
     is_git = bool(cmd) and cmd[0] == "git"
     name, default = ("git_timeout_s", DEFAULT_GIT_TIMEOUT_S) if is_git else ("build_timeout_s", DEFAULT_BUILD_TIMEOUT_S)
     value = load_settings().get(name, default)
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:   # a hand-edited JSON may hold NaN or Infinity
         value = default
     return float(value) or None
 

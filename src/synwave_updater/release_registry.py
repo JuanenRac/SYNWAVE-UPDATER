@@ -57,7 +57,7 @@ def parse_registry(text: str) -> list[Release]:
         document = json.loads(text)
     except ValueError as exc:
         raise ValueError(f"the registry is not JSON ({exc})") from exc
-    if not isinstance(document, dict) or document.get("schema_version") != SCHEMA_VERSION or not isinstance(document.get("releases"), list):
+    if not isinstance(document, dict) or type(document.get("schema_version")) is not int or document["schema_version"] != SCHEMA_VERSION or not isinstance(document.get("releases"), list):
         raise ValueError("the registry is not schema_version 1 with a list of releases")
     found: list[Release] = []
     seen: set[tuple[str, str, str | None]] = set()
