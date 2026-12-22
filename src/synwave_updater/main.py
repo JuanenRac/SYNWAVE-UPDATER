@@ -30,6 +30,7 @@ import argparse
 import http.client
 import json
 import os
+import shutil
 import sys
 from pathlib import Path
 
@@ -105,6 +106,11 @@ def _common_notices(locals_: list[LocalStatus]) -> list[common_gate.CommonNotice
     """The projects that ask for a newer shared contracts repository than the installed one (a notice only, never a hold)."""
     installed = next((str(ls.version) for ls in locals_ if ls.installed and ls.version and ls.entry.name == COMMON_REPO), None)
     return common_gate.notices_for(((ls.entry.name, ls.entry.min_common) for ls in locals_), installed, settings.min_common_mode())
+
+
+def _fit(text: str, width: int) -> str:
+    """The text of a table cell, cut with "..." so that two spaces stay before the next column."""
+    return text if len(text) <= width - 2 else text[: width - 5].rstrip() + "..."
 
 
 def cmd_status(args: argparse.Namespace) -> int:
@@ -197,12 +203,13 @@ def cmd_status(args: argparse.Namespace) -> int:
         return 0
 
     name_w = max((len(p.name) for p in entries.values()), default=7) + 2
-    # Dynamic like name_w above - a fixed width silently ran stack values
-    # like "python-qtquick" (14 chars) straight into the LOCAL column with
-    # no separating space the moment a stack name grew past the old fixed 12.
-    stack_w = max((len(p.stack) for p in entries.values()), default=5) + 2
-    # Also dynamic: the `role` of a manifest is free text (a whole sentence in several repositories), and a fixed width would run it into the STACK column.
-    role_w = max((len(p.role) for p in entries.values()), default=4) + 2
+    # `role` and `stack` are free text (whole sentences in several manifests). Each column is as wide as its longest value, up to a
+    # share of the terminal (160 columns when the output is not a terminal): a longer value is cut with "...", so a row stays on one line.
+    budget = shutil.get_terminal_size((160, 24)).columns - (name_w + 13 + 10 + 10 + len("installed (not checked)"))
+    role_cap = max(14, min(42, budget * 3 // 5))
+    stack_cap = max(12, min(30, budget - role_cap))
+    role_w = min(role_cap, max((len(p.role) for p in entries.values()), default=4) + 2)
+    stack_w = min(stack_cap, max((len(p.stack) for p in entries.values()), default=5) + 2)
     header = f"{'PROJECT':<{name_w}}{'MATURITY':<13}{'ROLE':<{role_w}}{'STACK':<{stack_w}}{'LOCAL':<10}{'GITHUB':<10}{'STATE'}"
     print(header)
     print("-" * len(header))
@@ -216,8 +223,8 @@ def cmd_status(args: argparse.Namespace) -> int:
         if state == "OUTDATED":
             outdated += 1
         print(
-            f"{ls.entry.name:<{name_w}}{ls.entry.maturity:<13}{ls.entry.role:<{role_w}}"
-            f"{ls.entry.stack:<{stack_w}}{local_v:<10}{remote_v:<10}{state}"
+            f"{ls.entry.name:<{name_w}}{ls.entry.maturity:<13}{_fit(ls.entry.role, role_w):<{role_w}}"
+            f"{_fit(ls.entry.stack, stack_w):<{stack_w}}{local_v:<10}{remote_v:<10}{state}"
         )
 
     print()

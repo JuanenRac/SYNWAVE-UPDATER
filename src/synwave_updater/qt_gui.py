@@ -290,6 +290,11 @@ class UpdaterBridge(QObject):
             for key in DEPLOY_ORDER
         ]
 
+    @Property(int, notify=deployOptionsChanged)
+    def deployIndex(self) -> int:
+        """Position of the active filter in deployOptions: the window shows this one, not the first entry of its list."""
+        return DEPLOY_ORDER.index(self._deploy)
+
     @Property("QVariantList", notify=projectsChanged)
     def projects(self) -> list[dict[str, object]]:
         ordered = sorted(

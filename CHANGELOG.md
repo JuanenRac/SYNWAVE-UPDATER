@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The window: the filter box shows the filter that is applied (on Linux it said all the projects while listing only the server ones), and the profile box keeps the active profile.
+- The window: in a narrower window the list keeps the names of the projects and its headers no longer run into each other; the less needed columns are left out and the minimum width is 1280.
+- `status`: long role and stack texts are cut with `...`, so the table stays lined up.
+
 ### Added
 
 - Screenshots in the README files (`docs/screenshots`), with `tools/screenshots.py` and the `Screenshots` workflow that take them again. They show the window over clones of the public repositories.
