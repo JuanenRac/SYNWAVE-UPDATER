@@ -64,6 +64,16 @@ Il lit le manifeste publié par chaque dépôt, compile la version candidate dan
 
 Le moteur, la ligne de commande et les fenêtres sont écrits et n'ont été essayés qu'avec des tests automatiques. La clé publique des releases SYNWAVE est fournie et épinglée, et le canal par défaut (releases) n'installe que des étiquettes de version signées avec elle : d'un dépôt sans une telle étiquette, ce canal n'installe rien. Le canal de développement, choisi à la main, suit la branche principale et signale les commits non signés.
 
+## 📸 Captures d'écran
+
+Prise sur la fenêtre en fonctionnement par `tools/screenshots.py` (workflow `Screenshots`), sur des clones des dépôts publics créés pour la capture. Les versions et les états sont ceux de ce moment.
+
+<p align="center">
+  <img src="docs/screenshots/window.png" alt="La fenêtre après la vérification sur GitHub" width="90%">
+  <br>
+  <sub>La fenêtre après la vérification sur GitHub</sub>
+</p>
+
 ## 📊 État du projet
 
 | Élément | État |

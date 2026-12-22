@@ -64,6 +64,16 @@ It reads the manifest each repository publishes, builds a candidate in a staging
 
 The engine, the command line and the windows are written and tried only with automated tests. The public key of the SYNWAVE releases is shipped and pinned, and the default release channel installs only version tags signed with it: a repository without such a tag gets nothing installed from that channel. The development channel, chosen by hand, follows the main branch and warns about unsigned commits.
 
+## 📸 Screenshots
+
+Taken from the running desktop window by `tools/screenshots.py` (workflow `Screenshots`), over clones of the public repositories made for the capture. Versions and states are the ones of that moment.
+
+<p align="center">
+  <img src="docs/screenshots/window.png" alt="The window after checking GitHub" width="90%">
+  <br>
+  <sub>The window after checking GitHub</sub>
+</p>
+
 ## 📊 Project status
 
 | Item | State |
