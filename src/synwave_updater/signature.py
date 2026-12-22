@@ -59,7 +59,7 @@ NO_RELEASE_KEY = "no release signing key is configured for SYNWAVE yet: nothing 
 _KEY_TYPES = ("ssh-", "ecdsa-", "sk-")
 CHANNEL_RELEASE = "release"
 CHANNEL_DEVELOPMENT = "development"
-_RELEASE_TAG = re.compile(r"v(\d+)\.(\d+)\.(\d+)(?:\.(\d+))?")
+_RELEASE_TAG = re.compile(r"v([0-9]+)\.([0-9]+)\.([0-9]+)(?:\.([0-9]+))?")
 
 
 def key_fingerprint(base64_blob: str) -> str:
