@@ -46,7 +46,7 @@ options:
 
 ```
 $ synwave-updater --cli --version
-synwave-updater 0.0.1
+synwave-updater 0.0.2
 ```
 
 `install`/`update` are deliberately separate from `status` and always
