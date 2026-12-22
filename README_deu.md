@@ -64,6 +64,16 @@ Es liest das Manifest jedes Repositorys, baut den Kandidaten in einem separaten 
 
 Engine, Kommandozeile und Fenster sind geschrieben und nur mit automatischen Tests erprobt. Der öffentliche Schlüssel der SYNWAVE-Releases wird mitgeliefert und ist fest hinterlegt, und der voreingestellte Release-Kanal installiert nur damit signierte Versions-Tags: Aus einem Repository ohne ein solches Tag installiert dieser Kanal nichts. Der von Hand gewählte Entwicklungskanal folgt dem Hauptzweig und warnt vor unsignierten Commits.
 
+## 📸 Bildschirmfotos
+
+Aufgenommen aus dem laufenden Desktop-Fenster mit `tools/screenshots.py` (Workflow `Screenshots`), über für die Aufnahme erzeugte Klone der öffentlichen Repositories. Versionen und Zustände sind die jenes Augenblicks.
+
+<p align="center">
+  <img src="docs/screenshots/window.png" alt="Das Fenster nach der Abfrage von GitHub" width="90%">
+  <br>
+  <sub>Das Fenster nach der Abfrage von GitHub</sub>
+</p>
+
 ## 📊 Projektstatus
 
 | Punkt | Stand |

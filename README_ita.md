@@ -64,6 +64,16 @@ Legge il manifesto pubblicato da ogni repository, compila la versione candidata 
 
 Il motore, la riga di comando e le finestre sono scritti e provati solo con test automatici. La chiave pubblica delle release SYNWAVE è inclusa e fissata, e il canale predefinito (release) installa solo tag di versione firmati con essa: da un repository senza un tag del genere quel canale non installa nulla. Il canale di sviluppo, scelto a mano, segue il ramo principale e avvisa dei commit non firmati.
 
+## 📸 Schermate
+
+Presa dalla finestra in esecuzione con `tools/screenshots.py` (workflow `Screenshots`), su cloni dei repository pubblici creati per la cattura. Versioni e stati sono quelli di quel momento.
+
+<p align="center">
+  <img src="docs/screenshots/window.png" alt="La finestra dopo il controllo su GitHub" width="90%">
+  <br>
+  <sub>La finestra dopo il controllo su GitHub</sub>
+</p>
+
 ## 📊 Stato del progetto
 
 | Voce | Stato |

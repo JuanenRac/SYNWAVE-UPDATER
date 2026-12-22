@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Screenshots in the README files (`docs/screenshots`), with `tools/screenshots.py` and the `Screenshots` workflow that take them again. They show the window over clones of the public repositories.
+
 ## [0.0.2] - First release
 
 ### Added

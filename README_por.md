@@ -64,6 +64,16 @@ Lê o manifesto que cada repositório publica, compila a versão candidata numa 
 
 O motor, a linha de comandos e as janelas estão escritos e só foram experimentados com testes automáticos. A chave pública das releases SYNWAVE vem incluída e fixada, e o canal predefinido (releases) só instala etiquetas de versão assinadas com ela: de um repositório sem uma etiqueta assim esse canal não instala nada. O canal de desenvolvimento, escolhido à mão, segue o ramo principal e avisa dos commits sem assinatura.
 
+## 📸 Capturas de ecrã
+
+Obtida da janela de ambiente de trabalho em execução com `tools/screenshots.py` (workflow `Screenshots`), sobre clones dos repositórios públicos feitos para a captura. As versões e os estados são os desse momento.
+
+<p align="center">
+  <img src="docs/screenshots/window.png" alt="A janela depois de consultar o GitHub" width="90%">
+  <br>
+  <sub>A janela depois de consultar o GitHub</sub>
+</p>
+
 ## 📊 Estado do projeto
 
 | Item | Estado |

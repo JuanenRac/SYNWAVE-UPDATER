@@ -64,6 +64,16 @@ SYNWAVE 是一个数字 FM（87-108 MHz）与 DAB（174-230 MHz）发射机/激�
 
 引擎、命令行和窗口已经编写完成，但仅通过自动化测试验证。SYNWAVE 发布版本的公钥随程序提供并已固定，默认的发布通道只安装用该密钥签名的版本标签：没有此类标签的仓库，该通道不会安装任何内容。手动选择的开发通道跟随主分支，并对未签名的提交发出警告。
 
+## 📸 屏幕截图
+
+由 `tools/screenshots.py`（工作流 `Screenshots`）截取自运行中的桌面窗口，对象为专为截图克隆的公开仓库。版本和状态为当时的情况。
+
+<p align="center">
+  <img src="docs/screenshots/window.png" alt="检查 GitHub 之后的窗口" width="90%">
+  <br>
+  <sub>检查 GitHub 之后的窗口</sub>
+</p>
+
 ## 📊 项目状态
 
 | 项目 | 状态 |
