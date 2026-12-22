@@ -127,6 +127,7 @@ def test_unsigned_reason_quotes_only_the_last_line_of_git_and_copes_with_silence
 
 
 def test_unsigned_reason_with_the_ecosystem_file_fails_closed_while_no_key_is_pinned(monkeypatch, tmp_path: Path):
+    monkeypatch.setattr(signature, "PINNED_SIGNER_FINGERPRINTS", frozenset())
     calls = _git_double(monkeypatch, lambda cmd: pytest.fail("git must not run"))
     assert unsigned_reason(tmp_path, "HEAD", SignaturePolicy(True)) == signature.NO_RELEASE_KEY
     assert calls == []

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "synwave-updater"
 version = "0.0.1"
-description = "Detects, installs, and manually updates the SYNWAVE ecosystem's projects on the machine it runs on (the central server, or a dev machine with the same checkout layout). A skeleton: no repository of the family has a release yet and no release key is configured, so the release channel installs nothing."
+description = "Detects, installs, and manually updates the SYNWAVE ecosystem's projects on the machine it runs on (the central server, or a dev machine with the same checkout layout). A skeleton: the public release key is pinned, but no repository of the family has a release yet."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "GPL-3.0-or-later"

@@ -1,6 +1,6 @@
 # The signed registry of releases
 
-> **Not configured yet.** There is no SYNWAVE release key and no repository of the family has a release: the updater pins no key, trusts none and installs nothing from the release channel. What follows describes how the mechanism works once a key exists.
+> The public key of the SYNWAVE releases is shipped and pinned (`SHA256:f26BR5TFCjbu9zqVhaVXV1+F9hPHj9fSWiNygbPlrT8`). No repository of the family has a release yet, so the release channel has nothing to install. What follows describes how the mechanism works once there are releases.
 
 A tag in a repository says "this commit is version X" only as far as the repository can be trusted. The registry is a second statement, made by the maintainer's key and kept **outside** the repositories it describes, so a release cannot list itself.
 

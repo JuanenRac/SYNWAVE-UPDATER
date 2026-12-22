@@ -8,6 +8,6 @@ Flow: GitHub (manifests and signed tags) -> SYNWAVE-UPDATER (verify, build, prom
 
 ## Today
 
-The engine, the command line and the windows are written and tried only with automated tests. No SYNWAVE repository has a release yet and no release key is configured, so the default release channel installs nothing. The development channel, chosen by hand, follows the main branch and warns about unsigned commits.
+The engine, the command line and the windows are written and tried only with automated tests. The public release key is pinned, but no SYNWAVE repository has a release yet, so the default release channel has nothing to install. The development channel, chosen by hand, follows the main branch and warns about unsigned commits.
 
 ![Architecture](../images/architecture.svg)
