@@ -35,7 +35,7 @@ def window_shot(workspace: Path) -> None:
     if not isinstance(window, QQuickWindow):
         raise SystemExit(f"the window is a {type(window).__name__}")
     window.showNormal()
-    window.resize(1500, 900)
+    window.resize(1920, 1080)
     started = time.monotonic()
 
     def grab() -> None:
@@ -60,7 +60,7 @@ def main() -> None:
     family = Path(os.environ.get("SYNWAVE_FAMILY_DIR", ROOT.parent)).resolve()
     env = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
     output = run("python -m synwave_updater.main status --offline --workspace .", env=env, cwd=family)
-    draw(OUT / "status.png", [("synwave-updater --cli status --offline --workspace .", output.replace(str(family), "."))], 40)
+    draw(OUT / "status.png", [("synwave-updater --cli status --offline --workspace .", output.replace(str(family), "."))], 40, 176)
     window_shot(family)
 
 

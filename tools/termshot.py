@@ -24,24 +24,24 @@ def run(command: str, env: dict[str, str] | None = None, cwd: Path | None = None
     return (done.stdout + done.stderr).rstrip("\n")
 
 
-def lines_of(text: str, limit: int) -> list[str]:
+def lines_of(text: str, limit: int, columns: int) -> list[str]:
     """The output wrapped to the width of the picture; what does not fit is counted, never silently dropped."""
     wrapped: list[str] = []
     for line in text.split("\n"):
-        wrapped += textwrap.wrap(line, COLUMNS, replace_whitespace=False, drop_whitespace=False, subsequent_indent="    ") or [""]
+        wrapped += textwrap.wrap(line, columns, replace_whitespace=False, drop_whitespace=False, subsequent_indent="    ") or [""]
     if len(wrapped) > limit:
         wrapped = wrapped[:limit] + [f"... ({len(wrapped) - limit} more lines)"]
     return wrapped
 
 
-def draw(path: Path, blocks: list[tuple[str, str]], limit: int = 40) -> None:
+def draw(path: Path, blocks: list[tuple[str, str]], limit: int = 40, columns: int = COLUMNS) -> None:
     """One picture: for each (command as typed, output) the prompt line and the output under it."""
     font = ImageFont.truetype(next(name for name in FONTS if Path(name).is_file()), 15)
     rows: list[tuple[str, str]] = []
     for command, output in blocks:
-        rows += [("#FF8A94", line) for line in lines_of("$ " + command, limit)]
-        rows += [("#D8DDE4", line) for line in lines_of(output, limit)] + [("#D8DDE4", "")]
-    width = int(font.getlength("m") * COLUMNS) + 40
+        rows += [("#FF8A94", line) for line in lines_of("$ " + command, limit, columns)]
+        rows += [("#D8DDE4", line) for line in lines_of(output, limit, columns)] + [("#D8DDE4", "")]
+    width = int(font.getlength("m") * columns) + 40
     image = Image.new("RGB", (width, 20 * len(rows) + 24), "#0B0B0D")
     pen = ImageDraw.Draw(image)
     for number, (colour, line) in enumerate(rows):
