@@ -16,7 +16,7 @@ ApplicationWindow {
     id: window
     width: 1500
     height: 900
-    minimumWidth: 1100
+    minimumWidth: 1280
     minimumHeight: 680
     visible: true
     visibility: Window.Maximized
@@ -149,6 +149,10 @@ ApplicationWindow {
             Item { Layout.fillWidth: true }
             LabelText { text: value; color: valueColor; font.pixelSize: 11 }
         }
+    }
+
+    component ColumnHeader: LabelText {
+        color: window.textMuted; font.pixelSize: 10; font.bold: true; elide: Text.ElideRight; horizontalAlignment: Text.AlignHCenter
     }
 
     component GameCombo: ComboBox {
@@ -428,22 +432,33 @@ ApplicationWindow {
             spacing: 10
             LabelText { text: ui("show_label"); color: window.textMuted; font.pixelSize: 12 }
             GameCombo {
-                id: deployCombo
+                id: deployCombo; objectName: "deployCombo"
                 Layout.preferredWidth: 230
+                Layout.minimumWidth: 160
+                Layout.fillWidth: true
+                Layout.maximumWidth: 230
                 model: backend.deployOptions
                 textRole: "label"
+                // A new list (language, refresh) puts a ComboBox back on its first entry, so the active filter is set again.
+                onModelChanged: currentIndex = backend.deployIndex
+                Component.onCompleted: currentIndex = backend.deployIndex
                 onActivated: backend.setDeploy(backend.deployOptions[currentIndex].key)
             }
             GameCheck { id: offlineCheck; text: ui("offline_checkbox") }
             LabelText { text: ui("profile_label"); color: window.textMuted; font.pixelSize: 12 }
             GameCombo {
-                id: profileCombo
+                id: profileCombo; objectName: "profileCombo"
                 Layout.preferredWidth: 230
+                Layout.minimumWidth: 160
+                Layout.fillWidth: true
+                Layout.maximumWidth: 230
                 model: backend.profileOptions
                 textRole: "label"
-                Component.onCompleted: {
+                function showActive() {
                     for (var i = 0; i < model.length; ++i) if (model[i].id === backend.profileId) currentIndex = i
                 }
+                onModelChanged: showActive()
+                Component.onCompleted: showActive()
                 onActivated: backend.setProfile(model[currentIndex].id)
             }
             GameCheck {
@@ -486,7 +501,7 @@ ApplicationWindow {
             spacing: 14
 
             SectionPanel {
-                Layout.preferredWidth: 275
+                Layout.preferredWidth: Math.max(205, Math.min(275, window.width * 0.16))
                 Layout.fillHeight: true
                 ColumnLayout {
                     anchors.fill: parent; anchors.margins: 18; spacing: 12
@@ -504,6 +519,11 @@ ApplicationWindow {
             }
 
             SectionPanel {
+                id: registryPanel
+                // Header and rows use the same widths. The name keeps its room: in a narrow panel the less needed columns are left out.
+                readonly property bool showMaturity: width >= 640
+                readonly property bool showStack: width >= 540
+                readonly property int stateWidth: width >= 500 ? 132 : 92
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 ColumnLayout {
@@ -514,10 +534,13 @@ ApplicationWindow {
                     }
                     LabelText { text: ui("registry_hint"); color: window.textMuted; font.pixelSize: 11; Layout.fillWidth: true; wrapMode: Text.WordWrap }
                     Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 31; color: "#202227"; radius: 7
-                        RowLayout { anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12; spacing: 8
-                            Repeater { model: [ui("col_project"), ui("col_maturity"), ui("col_stack"), ui("col_local"), ui("col_github"), ui("col_state")]
-                                delegate: LabelText { required property string modelData; text: modelData; color: window.textMuted; font.pixelSize: 10; font.bold: true; Layout.fillWidth: modelData === ui("col_project"); Layout.preferredWidth: modelData === ui("col_project") ? 210 : 83 }
-                            }
+                        RowLayout { anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 18; spacing: 8
+                            ColumnHeader { text: ui("col_project"); Layout.fillWidth: true; Layout.minimumWidth: 160; Layout.preferredWidth: 160; horizontalAlignment: Text.AlignLeft }
+                            ColumnHeader { text: ui("col_maturity"); visible: registryPanel.showMaturity; Layout.preferredWidth: 72; Layout.maximumWidth: 72 }
+                            ColumnHeader { text: ui("col_stack"); visible: registryPanel.showStack; Layout.preferredWidth: 78; Layout.maximumWidth: 78 }
+                            ColumnHeader { text: ui("col_local"); Layout.preferredWidth: 46; Layout.maximumWidth: 46 }
+                            ColumnHeader { text: ui("col_github"); Layout.preferredWidth: 48; Layout.maximumWidth: 48 }
+                            ColumnHeader { text: ui("col_state"); Layout.preferredWidth: registryPanel.stateWidth; Layout.maximumWidth: registryPanel.stateWidth; horizontalAlignment: Text.AlignLeft }
                         }
                     }
                     ListView {
@@ -534,7 +557,7 @@ ApplicationWindow {
                             border.color: "#FF2A3C"
                             Behavior on color { ColorAnimation { duration: 130 } }
                             MouseArea { id: rowArea; anchors.fill: parent; hoverEnabled: true; onClicked: backend.selectProject(project.name) }
-                            RowLayout { anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12; spacing: 8
+                            RowLayout { anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 18; spacing: 8
                                 Rectangle {
                                     visible: backend.profileId !== ""
                                     Layout.preferredWidth: visible ? 18 : 0; Layout.preferredHeight: 18; radius: 5
@@ -542,12 +565,12 @@ ApplicationWindow {
                                     Text { anchors.centerIn: parent; text: project.inProfile ? "✓" : ""; color: "#0B0B0D"; font.pixelSize: 12; font.bold: true }
                                     MouseArea { anchors.fill: parent; onClicked: backend.toggleProfileComponent(project.name); ToolTip.visible: containsMouse; ToolTip.text: ui("profile_member_tip"); hoverEnabled: true }
                                 }
-                                LabelText { text: (project.isChild ? "↳  " : "◆  ") + project.name; color: project.isChild ? window.textMuted : window.textPrimary; font.pixelSize: 11; Layout.fillWidth: true; Layout.preferredWidth: 210; elide: Text.ElideRight }
-                                LabelText { text: project.maturity; color: window.textMuted; font.pixelSize: 10; Layout.preferredWidth: 83; horizontalAlignment: Text.AlignHCenter }
-                                LabelText { text: project.stack; color: window.textMuted; font.pixelSize: 10; Layout.preferredWidth: 83; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight }
-                                LabelText { text: project.local; color: window.textMuted; font.pixelSize: 10; Layout.preferredWidth: 83; horizontalAlignment: Text.AlignHCenter }
-                                LabelText { text: project.github; color: window.textMuted; font.pixelSize: 10; Layout.preferredWidth: 83; horizontalAlignment: Text.AlignHCenter }
-                                LabelText { text: project.state; color: window.stateColor(project.stateKey); font.pixelSize: 10; font.bold: true; Layout.preferredWidth: 100; elide: Text.ElideRight }
+                                LabelText { text: (project.isChild ? "↳  " : "◆  ") + project.name; color: project.isChild ? window.textMuted : window.textPrimary; font.pixelSize: 11; Layout.fillWidth: true; Layout.minimumWidth: 160; Layout.preferredWidth: 160; elide: Text.ElideRight }
+                                LabelText { text: project.maturity; color: window.textMuted; font.pixelSize: 10; visible: registryPanel.showMaturity; Layout.preferredWidth: 72; Layout.maximumWidth: 72; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight }
+                                LabelText { text: project.stack; color: window.textMuted; font.pixelSize: 10; visible: registryPanel.showStack; Layout.preferredWidth: 78; Layout.maximumWidth: 78; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight }
+                                LabelText { text: project.local; color: window.textMuted; font.pixelSize: 10; Layout.preferredWidth: 46; Layout.maximumWidth: 46; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight }
+                                LabelText { text: project.github; color: window.textMuted; font.pixelSize: 10; Layout.preferredWidth: 48; Layout.maximumWidth: 48; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight }
+                                LabelText { text: project.state; color: window.stateColor(project.stateKey); font.pixelSize: 10; font.bold: true; Layout.preferredWidth: registryPanel.stateWidth; Layout.maximumWidth: registryPanel.stateWidth; elide: Text.ElideRight }
                             }
                         }
                     }
@@ -558,7 +581,7 @@ ApplicationWindow {
             }
 
             SectionPanel {
-                Layout.preferredWidth: 305
+                Layout.preferredWidth: Math.max(237, Math.min(305, window.width * 0.185))
                 Layout.fillHeight: true
                 ColumnLayout {
                     anchors.fill: parent; anchors.margins: 18; spacing: 11
@@ -629,7 +652,7 @@ ApplicationWindow {
             // (the only Layout.fillWidth panel in this row) gives up the
             // space for it automatically.
             SectionPanel {
-                Layout.preferredWidth: 340
+                Layout.preferredWidth: Math.max(243, Math.min(340, window.width * 0.19))
                 Layout.fillHeight: true
                 ColumnLayout {
                     anchors.fill: parent; anchors.margins: 18; spacing: 10

@@ -157,3 +157,20 @@ def test_installed_as_a_package_the_workspace_must_be_named(monkeypatch, tmp_pat
     workspace.mkdir()
     monkeypatch.setenv("SYNWAVE_WORKSPACE", str(workspace))
     assert main_module.default_workspace_root() == workspace.resolve()
+
+
+def test_status_table_keeps_each_row_on_one_line_with_whole_sentences_as_role_and_stack(monkeypatch, capsys, tmp_path) -> None:
+    """A role or a stack that is a long sentence is cut with "...": the columns stay lined up and a row does not wrap."""
+    entry = ProjectEntry(name="SYNWAVE-CORE", stack="Python 3.11+, JSON Schema, OpenAPI 3.1, AsyncAPI and more", native_version="0.0.2", maturity="scaffolding", role="Supervision " * 12)
+    local_status = LocalStatus(entry=entry, path=tmp_path, installed=True, version=Version(0, 0, 2))
+    monkeypatch.setattr(main_module, "discover_workspace", lambda _root: LocalDiscovery(projects=(local_status,), errors=()))
+    monkeypatch.setenv("COLUMNS", "150")
+
+    args = build_parser().parse_args(["status", "--offline", "--workspace", str(tmp_path)])
+    assert args.func(args) == 0
+
+    lines = capsys.readouterr().out.splitlines()
+    header = next(line for line in lines if line.startswith("PROJECT"))
+    row = next(line for line in lines if line.startswith("SYNWAVE-CORE"))
+    assert len(row) <= 150 and "..." in row
+    assert row.index("0.0.2") == header.index("LOCAL")
