@@ -62,7 +62,7 @@ Es liest das Manifest jedes Repositorys, baut den Kandidaten in einem separaten 
 
 ## 🔧 Was heute vorhanden ist
 
-Engine, Kommandozeile und Fenster sind geschrieben und nur mit automatischen Tests erprobt. Noch hat kein SYNWAVE-Repository ein Release und es ist kein Release-Schlüssel eingerichtet, daher installiert der voreingestellte Release-Kanal nichts. Der von Hand gewählte Entwicklungskanal folgt dem Hauptzweig und warnt vor unsignierten Commits.
+Engine, Kommandozeile und Fenster sind geschrieben und nur mit automatischen Tests erprobt. Der öffentliche Schlüssel der SYNWAVE-Releases wird mitgeliefert und ist fest hinterlegt, und der voreingestellte Release-Kanal installiert nur damit signierte Versions-Tags: Aus einem Repository ohne ein solches Tag installiert dieser Kanal nichts. Der von Hand gewählte Entwicklungskanal folgt dem Hauptzweig und warnt vor unsignierten Commits.
 
 ## 📊 Projektstatus
 

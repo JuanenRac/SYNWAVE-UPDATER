@@ -62,7 +62,7 @@ Lee el manifiesto que publica cada repositorio, compila la versión candidata en
 
 ## 🔧 Qué hay hoy
 
-El motor, la línea de comandos y las ventanas están escritos y solo se han probado con pruebas automáticas. Ningún repositorio de SYNWAVE tiene todavía releases y no hay clave de releases configurada, así que el canal por defecto (releases) no instala nada. El canal de desarrollo, que se elige a mano, sigue la rama principal y avisa de los commits sin firmar.
+El motor, la línea de comandos y las ventanas están escritos y solo se han probado con pruebas automáticas. La clave pública de las releases de SYNWAVE viene incluida y fijada, y el canal por defecto (releases) solo instala etiquetas de versión firmadas con ella: de un repositorio sin una etiqueta así ese canal no instala nada. El canal de desarrollo, que se elige a mano, sigue la rama principal y avisa de los commits sin firmar.
 
 ## 📊 Estado del proyecto
 

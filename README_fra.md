@@ -62,7 +62,7 @@ Il lit le manifeste publié par chaque dépôt, compile la version candidate dan
 
 ## 🔧 Ce qui existe aujourd'hui
 
-Le moteur, la ligne de commande et les fenêtres sont écrits et n'ont été essayés qu'avec des tests automatiques. Aucun dépôt SYNWAVE n'a encore de release et aucune clé de release n'est configurée : le canal par défaut (releases) n'installe donc rien. Le canal de développement, choisi à la main, suit la branche principale et signale les commits non signés.
+Le moteur, la ligne de commande et les fenêtres sont écrits et n'ont été essayés qu'avec des tests automatiques. La clé publique des releases SYNWAVE est fournie et épinglée, et le canal par défaut (releases) n'installe que des étiquettes de version signées avec elle : d'un dépôt sans une telle étiquette, ce canal n'installe rien. Le canal de développement, choisi à la main, suit la branche principale et signale les commits non signés.
 
 ## 📊 État du projet
 

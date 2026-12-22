@@ -62,7 +62,7 @@ It reads the manifest each repository publishes, builds a candidate in a staging
 
 ## 🔧 What is here today
 
-The engine, the command line and the windows are written and tried only with automated tests. No SYNWAVE repository has a release yet and no release key is configured, so the default release channel installs nothing. The development channel, chosen by hand, follows the main branch and warns about unsigned commits.
+The engine, the command line and the windows are written and tried only with automated tests. The public key of the SYNWAVE releases is shipped and pinned, and the default release channel installs only version tags signed with it: a repository without such a tag gets nothing installed from that channel. The development channel, chosen by hand, follows the main branch and warns about unsigned commits.
 
 ## 📊 Project status
 

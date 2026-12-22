@@ -62,7 +62,7 @@ Legge il manifesto pubblicato da ogni repository, compila la versione candidata 
 
 ## 🔧 Cosa c'è oggi
 
-Il motore, la riga di comando e le finestre sono scritti e provati solo con test automatici. Nessun repository SYNWAVE ha ancora una release e non è configurata alcuna chiave di release, quindi il canale predefinito (release) non installa nulla. Il canale di sviluppo, scelto a mano, segue il ramo principale e avvisa dei commit non firmati.
+Il motore, la riga di comando e le finestre sono scritti e provati solo con test automatici. La chiave pubblica delle release SYNWAVE è inclusa e fissata, e il canale predefinito (release) installa solo tag di versione firmati con essa: da un repository senza un tag del genere quel canale non installa nulla. Il canale di sviluppo, scelto a mano, segue il ramo principale e avvisa dei commit non firmati.
 
 ## 📊 Stato del progetto
 
