@@ -86,8 +86,11 @@ def combo(root) -> QObject:
 
 def test_the_filter_box_shows_the_filter_that_is_applied(window):
     root, bridge = window
+    assert bridge.deployOptions[bridge.deployIndex]["key"] == "all"   # the default, on Linux too
+    bridge.setDeploy("server")
+    settle()
     server = bridge.deployOptions[bridge.deployIndex]
-    assert server["key"] == "server"   # the default on Linux
+    assert server["key"] == "server"
     assert combo(root).property("displayText") == server["label"]
     bridge.setLanguage("es")   # a new list of options must not put the box back on "all"
     settle()
