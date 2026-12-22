@@ -37,7 +37,7 @@ IDENTITY = "synwave-ecosystem@electrohobby3d.invalid"
 SCHEMA_VERSION = 1
 _COMMIT = re.compile(r"[0-9a-f]{40}")
 _SHA256 = re.compile(r"[0-9a-f]{64}")
-_VERSION = re.compile(r"\d+\.\d+\.\d+(\.\d+)?")
+_VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?")
 
 Runner = Callable[..., "subprocess.CompletedProcess[str]"]
 

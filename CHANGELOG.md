@@ -18,6 +18,7 @@
 ### Fixed
 
 - A version text with a sign, spaces, a final line break, underscores or digits of another script (`-1.2.3`, `1_0.2.3`) was read as a version; only plain numbers separated by dots are now.
+- The version patterns of the project manifest, the release registry, the release tags and the version of a tool took digits of other scripts (full-width, Arabic-Indic) as numbers; they now read ASCII digits only, with a test of each.
 - An answer about the newest release of the phone app with a list of files that is not a list (or with entries that are not objects) ended the `android` command with an unhandled error; it is now refused with a message, and entries that are not objects are skipped.
 
 ## [0.0.1]
