@@ -177,6 +177,7 @@ def test_the_command_checks_a_file_and_says_what_it_would_do(apk, monkeypatch, c
 
 
 def test_the_command_reads_the_hash_from_the_published_file_and_refuses_a_wrong_one(apk, tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(android_apk, "trusted_signers", lambda project: ())   # about the hash and the download, not the signer
     monkeypatch.setattr(android_apk, "_run", Recorder())
     published = tmp_path / "apk.sha256"
     published.write_text(f"{'1' * 64}  {apk.name}\n", encoding="utf-8")
@@ -189,6 +190,7 @@ def test_the_command_reads_the_hash_from_the_published_file_and_refuses_a_wrong_
 
 
 def test_the_command_downloads_the_release_when_no_file_is_given(monkeypatch, capsys):
+    monkeypatch.setattr(android_apk, "trusted_signers", lambda project: ())   # about the hash and the download, not the signer
     recorder = Recorder()
     monkeypatch.setattr(android_apk, "_run", recorder)
     assets = {"app.apk": "https://github.com/x/app.apk", "app.apk.sha256": "https://github.com/x/app.apk.sha256"}
@@ -234,6 +236,14 @@ def test_the_trusted_signers_are_read_from_their_file(tmp_path):
     assert android_apk.trusted_signers("A", path) == (CERT,)
     assert android_apk.trusted_signers("B", path) == ()
     assert android_apk.trusted_signers("A", tmp_path / "missing.json") == ()
+
+
+def test_the_shipped_file_trusts_the_release_certificate_of_the_phone_and_watch_apps():
+    shipped = json.loads(android_apk.SIGNERS_FILE.read_text(encoding="utf-8"))
+    certificate = "8aaebfc559c91b55381c4861c8ee365b26ba17d07434bb61607dbb6dc06eb19d"
+    assert shipped == {"SYNWAVE-ANDROID": [certificate], "SYNWAVE-WATCH-ANDROID": [certificate]}
+    for project in shipped:
+        assert android_apk.trusted_signers(project) == (certificate,)
 
 
 @pytest.mark.parametrize("address", ["http://github.com/a.apk", "https://example.invalid/a.apk", "https://github.com.example.invalid/a.apk"])

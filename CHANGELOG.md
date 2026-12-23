@@ -14,6 +14,7 @@
 
 ### Added
 
+- The certificate of the release key is now included for the phone and watch apps (`SYNWAVE-ANDROID` and `SYNWAVE-WATCH-ANDROID`), so `android --apply` installs their published APK only when it is signed with it, without `--cert-sha256` or `--allow-unpinned` (`apksigner` of the Android build-tools is needed).
 - Screenshots in the README files (`docs/screenshots`), with `tools/screenshots.py` and the `Screenshots` workflow that take them again. They show the window over clones of the public repositories.
 
 ## [0.0.2] - First release
