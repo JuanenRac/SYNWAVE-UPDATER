@@ -69,9 +69,9 @@ MATURITY_KEYS = ("production", "established", "functional", "scaffolding")
 
 
 def _default_deploy_filter() -> str:
-    """Linux is where the server side of the family is meant to run, so only that category is shown there at first; anywhere else everything is shown.
-    Always changeable from the dropdown (the deployment target comes from each repository manifest; see deploy_category.py)."""
-    return "server" if sys.platform.startswith("linux") else "all"
+    """Every project is shown at first, on every system. Always changeable from the dropdown (the deployment target comes from each
+    repository manifest; see deploy_category.py)."""
+    return "all"
 
 
 def _state_key(local: LocalStatus, remote: RemoteStatus | None) -> str:

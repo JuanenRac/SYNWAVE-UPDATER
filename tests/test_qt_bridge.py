@@ -79,7 +79,7 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(qt_gui, "install_or_update", fake_install)
     state.bridge = qt_gui.UpdaterBridge(tmp_path, tmp_path / "gui.log")
     state.bridge.setLanguage("en")
-    state.bridge.setDeploy("all")   # the window starts on the server filter on Linux
+    state.bridge.setDeploy("all")
     state.bridge._remotes = state.remotes
     state.bridge._locals = [*locals_, missing]
     state.tmp = tmp_path

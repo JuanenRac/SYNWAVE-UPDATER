@@ -124,7 +124,7 @@ class UpdaterBridge(QObject):
         self._logFilePath = str(log_file_path) if log_file_path else ""
         self._locals: list[LocalStatus] = []
         self._remotes: dict[str, RemoteStatus] = {}
-        self._deploy = "server" if sys.platform.startswith("linux") else "all"
+        self._deploy = "all"
         self._selected = ""
         self._busy = False
         self._status = ""

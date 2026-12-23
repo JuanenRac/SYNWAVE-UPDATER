@@ -180,9 +180,9 @@ class TestTheStateOfARow:
             for key in keys:
                 assert i18n.t(code, key) != key, f"{code} has no text for {key}"
 
-    def test_the_default_filter_is_the_server_on_linux_and_everything_elsewhere(self, monkeypatch):
+    def test_the_default_filter_shows_every_project_on_every_system(self, monkeypatch):
         monkeypatch.setattr(gui.sys, "platform", "linux")
-        assert gui._default_deploy_filter() == "server"
+        assert gui._default_deploy_filter() == "all"
         monkeypatch.setattr(gui.sys, "platform", "win32")
         assert gui._default_deploy_filter() == "all"
 

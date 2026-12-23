@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- On Linux the window and the terminal menu show every project at first, as on the other systems, not only the server ones.
+
 ### Fixed
 
 - The window: the filter box shows the filter that is applied (on Linux it said all the projects while listing only the server ones), and the profile box keeps the active profile.
