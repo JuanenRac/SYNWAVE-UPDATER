@@ -4,6 +4,7 @@
 
 ### Changed
 
+- README screenshot of the window taken again with the current repositories, SYNWAVE-IOS included.
 - README (eight languages) brought up to date from the shared sources: what is here today and the features row of the status table now say what is in the repository.
 - On Linux the window and the terminal menu show every project at first, as on the other systems, not only the server ones.
 
