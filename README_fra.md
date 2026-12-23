@@ -79,7 +79,7 @@ Prise sur la fenêtre en fonctionnement par `tools/screenshots.py` (workflow `Sc
 | Élément | État |
 |---|---|
 | Ossature, tests et CI | 🟡 |
-| Fonctions | 💡 |
+| Fonctions | 🟡 |
 | Validation sur matériel réel | 🔴 |
 
 🟡 commencé, 💡 prévu, 🔴 non fait.
