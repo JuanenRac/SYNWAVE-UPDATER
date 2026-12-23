@@ -79,7 +79,7 @@ Presa dalla finestra in esecuzione con `tools/screenshots.py` (workflow `Screens
 | Voce | Stato |
 |---|---|
 | Scheletro, test e CI | 🟡 |
-| Funzioni | 💡 |
+| Funzioni | 🟡 |
 | Validazione su hardware reale | 🔴 |
 
 🟡 avviato, 💡 previsto, 🔴 non fatto.

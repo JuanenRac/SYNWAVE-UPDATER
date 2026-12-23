@@ -79,7 +79,7 @@ Taken from the running desktop window by `tools/screenshots.py` (workflow `Scree
 | Item | State |
 |---|---|
 | Skeleton, tests and CI | 🟡 |
-| Features | 💡 |
+| Features | 🟡 |
 | Validation on real hardware | 🔴 |
 
 🟡 started, 💡 planned, 🔴 not done.

@@ -79,7 +79,7 @@ Aufgenommen aus dem laufenden Desktop-Fenster mit `tools/screenshots.py` (Workfl
 | Punkt | Stand |
 |---|---|
 | Grundgerüst, Tests und CI | 🟡 |
-| Funktionen | 💡 |
+| Funktionen | 🟡 |
 | Prüfung auf echter Hardware | 🔴 |
 
 🟡 begonnen, 💡 geplant, 🔴 nicht erfolgt.
