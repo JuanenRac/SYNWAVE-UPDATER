@@ -19,5 +19,5 @@
   "parent": "SYNWAVE-CORE",
   "native_version": "0.0.2",
   "build": "python -m pytest tests -q",
-  "notes": "Repository skeleton. The public release key is pinned, but no repository of the family has a release yet. Tried only with automated tests; nothing has run on real hardware."
+  "notes": "Detects, installs and updates the SYNWAVE repositories on a machine. The public release key is pinned. Tried only with automated tests. Nothing has run on SYNWAVE hardware."
 }

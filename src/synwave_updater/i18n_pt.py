@@ -62,7 +62,7 @@ PT: dict[str, str] = {
     "maturity_production": "Produção",
     "maturity_established": "Estabelecido",
     "maturity_functional": "Funcional",
-    "maturity_scaffolding": "Estrutura inicial",
+    "maturity_scaffolding": "Fase inicial",
     "role_api": "API",
     "role_ui": "UI",
     "role_cli": "CLI",
