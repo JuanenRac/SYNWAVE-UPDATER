@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "ecosystem": "SYNWAVE",
   "name": "SYNWAVE-UPDATER",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "role": "Detects, installs and updates the SYNWAVE repositories on the machine it runs on",
   "stack": "Python 3.10+ (standard library only; PySide6 optional for the desktop shell)",
   "technologies": [
@@ -17,7 +17,7 @@
   "hardware_bound": false,
   "family": "Support",
   "parent": "SYNWAVE-CORE",
-  "native_version": "0.0.2",
+  "native_version": "0.0.3",
   "build": "python -m pytest tests -q",
   "notes": "Detects, installs and updates the SYNWAVE repositories on a machine. The public release key is pinned. Tried only with automated tests. Nothing has run on SYNWAVE hardware."
 }
