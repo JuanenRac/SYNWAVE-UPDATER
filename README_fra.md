@@ -32,7 +32,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**État réel:** Ce dépôt est une ossature. Rien n'est implémenté au-delà de ce qui est indiqué ci-dessous, et rien n'a fonctionné sur du matériel SYNWAVE réel.
+**État réel:** Ce dépôt en est à ses débuts. Seul ce qui est indiqué ci-dessous est implémenté, et rien n'a fonctionné sur du matériel SYNWAVE réel.
 
 ---
 
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 | | |
 |---|---|
 | Version | `0.0.2` |
-| Maturité | Ossature |
+| Maturité | Phase initiale |
 | Technologies | Python 3.10+, PySide6 optional |
 | Cible | Poste de développement |
 | Licence | GPL-3.0-or-later |
@@ -79,7 +79,7 @@ Prise sur la fenêtre en fonctionnement par `tools/screenshots.py` (workflow `Sc
 
 | Élément | État |
 |---|---|
-| Ossature, tests et CI | 🟡 |
+| Structure, tests et CI | 🟡 |
 | Fonctions | 🟡 |
 | Validation sur matériel réel | 🔴 |
 
