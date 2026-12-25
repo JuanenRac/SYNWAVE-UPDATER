@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- CI: the CodeQL actions are updated to their current revision.
 - CI: a push starts the workflow only on `main`, so a pull request is checked once.
 
 ## [0.0.3] - Window fixes and release certificate
