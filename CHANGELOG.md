@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Screenshots of the README taken again from the current programs.
+
 - CI: the CodeQL actions are updated to their current revision.
 - CI: a push starts the workflow only on `main`, so a pull request is checked once.
 
