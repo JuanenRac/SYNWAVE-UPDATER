@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Project manifest: maturity `functional` and evidence `simulator`, shown by the README files and the banner. Tried with automated tests and simulation, not on real hardware.
 - Screenshots of the README taken again from the current programs.
 
 - CI: the CodeQL actions are updated to their current revision.
