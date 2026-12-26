@@ -12,8 +12,8 @@
     "GitHub"
   ],
   "deployment_target": "Developer workstation",
-  "maturity": "scaffolding",
-  "evidence": "none",
+  "maturity": "functional",
+  "evidence": "simulator",
   "hardware_bound": false,
   "family": "Support",
   "parent": "SYNWAVE-CORE",
