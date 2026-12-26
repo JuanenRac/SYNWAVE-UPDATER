@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.4] - New pictures and up to date checks
+
 - Project manifest: maturity `functional` and evidence `simulator`, shown by the README files and the banner. Tried with automated tests and simulation, not on real hardware.
 - Screenshots of the README taken again from the current programs.
 
